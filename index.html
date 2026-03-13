@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ManoMitra - Your Wellness Companion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            color: #1f2937;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid #e5e7eb;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logo-text h1 {
+            font-size: 20px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-text p {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: -2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-link {
+            padding: 10px 16px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #6b7280;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .nav-link:hover {
+            color: #8b5cf6;
+            background: #f3f4f6;
+        }
+
+        .nav-link.active {
+            background: #ede9fe;
+            color: #8b5cf6;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #6b7280;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 40px 0;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #faf5ff 0%, #fdf2f8 50%, #eff6ff 100%);
+            border-radius: 24px;
+            padding: 48px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 20px;
+            right: 60px;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            border-radius: 50%;
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(139, 92, 246, 0.1);
+            color: #8b5cf6;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #6b7280;
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border-radius: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: #8b5cf6;
+            color: white;
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: #7c3aed;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #8b5cf6;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #f3f4f6;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .stat-title {
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .stat-description {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mood Tracker */
+        .mood-tracker {
+            background: white;
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .mood-slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #e5e7eb;
+            outline: none;
+            margin: 32px 0;
+            appearance: none;
+        }
+
+        .mood-slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #8b5cf6;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(139, 92, 246, 0.4);
+        }
+
+        .mood-emoji {
+            font-size: 64px;
+            margin: 20px 0;
+            transition: all 0.3s;
+        }
+
+        .mood-labels {
+            display: flex;
+            justify-content: space-between;
+            color: #6b7280;
+            font-size: 14px;
+            margin-top: 16px;
+        }
+
+        /* Chat Interface */
+        .chat-container {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f9fafb;
+        }
+
+        .message {
+            margin-bottom: 16px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 14px;
+        }
+
+        .message.bot .message-content {
+            background: white;
+            color: #374151;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .message.user .message-content {
+            background: #8b5cf6;
+            color: white;
+        }
+
+        .chat-input {
+            padding: 20px;
+            background: white;
+            display: flex;
+            gap: 12px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .chat-input input:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .chat-send {
+            background: #8b5cf6;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .chat-send:hover {
+            background: #7c3aed;
+        }
+
+        /* Career Path */
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .career-card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+
+        .career-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .career-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .career-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: #ede9fe;
+            color: #8b5cf6;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            margin: 4px 4px 4px 0;
+        }
+
+        /* Resources Grid */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .resource-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        /* Emergency Section */
+        .emergency-section {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            padding: 24px;
+            border-radius: 16px;
+            text-align: center;
+            margin: 32px 0;
+        }
+
+        .emergency-section h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .emergency-section p {
+            opacity: 0.9;
+            margin-bottom: 16px;
+        }
+
+        .emergency-btn {
+            background: white;
+            color: #ef4444;
+            padding: 12px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .emergency-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .hero {
+                padding: 32px 24px;
+                text-align: center;
+            }
+
+            .hero h2 {
+                font-size: 32px;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mobile-menu.active {
+                display: flex;
+            }
+
+            .mobile-nav-link {
+                padding: 12px 16px;
+                border-radius: 12px;
+                text-decoration: none;
+                color: #6b7280;
+                font-weight: 500;
+                margin: 4px 0;
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .mobile-nav-link:hover {
+                background: #f3f4f6;
+                color: #8b5cf6;
+            }
+
+            /* Footer responsive */
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 40px 0 30px;
+            }
+
+            .footer-bottom-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 16px;
+            }
+
+            .footer-badges {
+                justify-content: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo">
+                    <div class="logo-icon">🧠</div>
+                    <div class="logo-text">
+                        <h1>ManoMitra</h1>
+                        <p>Your wellness companion</p>
+                    </div>
+                </div>
+                
+                <div class="nav-links">
+                    <a href="#" class="nav-link active" onclick="showSection('home')">
+                        🏠 Home
+                    </a>
+                    <a href="#" class="nav-link" onclick="showSection('mood')">
+                        📊 Mood Track
+                    </a>
+                    <a href="#" class="nav-link" onclick="showSection('chat')">
+                        💬 AI Companion
+                    </a>
+                    <a href="#" class="nav-link" onclick="showSection('career')">
+                        📈 Career Path
+                    </a>
+                    <a href="#" class="nav-link" onclick="showSection('goals')">
+                        🎯 Goals
+                    </a>
+                    <a href="#" class="nav-link" onclick="showSection('resources')">
+                        📚 Resources
+                    </a>
+                </div>
+
+                <button class="mobile-toggle" onclick="toggleMobileMenu()">☰</button>
+            </div>
+            
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="#" class="mobile-nav-link" onclick="showSection('home'); toggleMobileMenu()">🏠 Home</a>
+                <a href="#" class="mobile-nav-link" onclick="showSection('mood'); toggleMobileMenu()">📊 Mood Track</a>
+                <a href="#" class="mobile-nav-link" onclick="showSection('chat'); toggleMobileMenu()">💬 AI Companion</a>
+                <a href="#" class="mobile-nav-link" onclick="showSection('career'); toggleMobileMenu()">📈 Career Path</a>
+                <a href="#" class="mobile-nav-link" onclick="showSection('goals'); toggleMobileMenu()">🎯 Goals</a>
+                <a href="#" class="mobile-nav-link" onclick="showSection('resources'); toggleMobileMenu()">📚 Resources</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            
+            <!-- Home Section -->
+            <div id="home" class="content-section active">
+                <!-- Hero Section -->
+                <div class="hero">
+                    <div class="hero-content">
+                        <div class="hero-badge">
+                            ✨ Welcome Back
+                        </div>
+                        <h2>Ready to grow today?</h2>
+                        <p>Track your emotional journey, discover career paths, and build resilience with AI-powered insights.</p>
+                        <div class="hero-buttons">
+                            <button class="btn btn-primary" onclick="showSection('mood')">
+                                Quick Check-in →
+                            </button>
+                            <button class="btn btn-secondary" onclick="showSection('chat')">
+                                Start Chat
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon" style="background: #dcfce7; color: #16a34a;">📈</div>
+                            <div class="stat-value" style="color: #16a34a;">85%</div>
+                        </div>
+                        <div class="stat-title">Wellness Progress</div>
+                        <div class="stat-description">Your emotional growth this month</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon" style="background: #ddd6fe; color: #8b5cf6;">💬</div>
+                            <div class="stat-value" style="color: #8b5cf6;">42</div>
+                        </div>
+                        <div class="stat-title">Chat Sessions</div>
+                        <div class="stat-description">Conversations with AI companion</div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div class="stat-icon" style="background: #fef3c7; color: #f59e0b;">🎯</div>
+                            <div class="stat-value" style="color: #f59e0b;">7/10</div>
+                        </div>
+                        <div class="stat-title">Goals Achieved</div>
+                        <div class="stat-description">Personal development milestones</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mood Tracking Section -->
+            <div id="mood" class="content-section">
+                <div class="mood-tracker">
+                    <h2>How are you feeling today?</h2>
+                    <p style="color: #6b7280; margin-bottom: 20px;">Move the slider to reflect your current mood</p>
+                    
+                    <div class="mood-emoji" id="moodEmoji">😐</div>
+                    
+                    <input type="range" min="1" max="5" value="3" class="mood-slider" id="moodSlider">
+                    
+                    <div class="mood-labels">
+                        <span>😢 Very Low</span>
+                        <span>😕 Low</span>
+                        <span>😐 Neutral</span>
+                        <span>🙂 Good</span>
+                        <span>😊 Excellent</span>
+                    </div>
+                    
+                    <button class="btn btn-primary" style="margin-top: 32px;">Save Mood Entry</button>
+                </div>
+            </div>
+
+            <!-- Chat Section -->
+            <div id="chat" class="content-section">
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <h3>AI Wellness Companion</h3>
+                        <p>I'm here to listen and support you</p>
+                    </div>
+                    
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot">
+                            <div class="message-content">
+                                Hi! I'm here to support you. How are you feeling today? Remember, this is a safe space to share your thoughts.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input">
+                        <input type="text" id="messageInput" placeholder="Type your message here..." onkeypress="handleEnter(event)">
+                        <button class="chat-send" onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Career Section -->
+            <div id="career" class="content-section">
+                <h2 style="text-align: center; margin-bottom: 40px; font-size: 32px;">Discover Your Career Path</h2>
+                
+                <div class="career-grid">
+                    <div class="career-card">
+                        <div class="career-header">
+                            <div class="career-icon">💻</div>
+                            <div>
+                                <h3>Data Scientist</h3>
+                                <p style="color: #6b7280; font-size: 14px; margin-bottom: 16px;">Guided meditation and breathing exercises</p>
+                        <button class="btn btn-secondary" style="width: 100%;">Start Session</button>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-icon">📖</div>
+                        <h3>Coping Strategies</h3>
+                        <p style="color: #6b7280; font-size: 14px; margin-bottom: 16px;">Evidence-based techniques for managing stress</p>
+                        <button class="btn btn-secondary" style="width: 100%;">Read Guide</button>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-icon">📞</div>
+                        <h3>Crisis Support</h3>
+                        <p style="color: #6b7280; font-size: 14px; margin-bottom: 16px;">24/7 helpline numbers and emergency contacts</p>
+                        <button class="btn btn-secondary" style="width: 100%;">View Numbers</button>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-icon">👥</div>
+                        <h3>Peer Support</h3>
+                        <p style="color: #6b7280; font-size: 14px; margin-bottom: 16px;">Connect with others on similar journeys</p>
+                        <button class="btn btn-secondary" style="width: 100%;">Join Community</button>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-icon">💡</div>
+                        <h3>Self-Care Tips</h3>
+                        <p style="color: #6b7280; font-size: 14px; margin-bottom: 16px;">Daily practices for mental wellness</p>
+                        <button class="btn btn-secondary" style="width: 100%;">Get Tips</button>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-icon">🎵</div>
+                        <h3>Relaxing Music</h3>
+                        <p style="color: #6b7280; font-size: 14px; margin-bottom: 16px;">Curated playlists for different moods</p>
+                        <button class="btn btn-secondary" style="width: 100%;">Listen Now</button>
+                    </div>
+                </div>
+                
+                <!-- Emergency Section -->
+                <div class="emergency-section">
+                    <h3>Need Immediate Help?</h3>
+                    <p>If you're in crisis or having thoughts of self-harm, please reach out for help immediately.</p>
+                    <a href="tel:112" class="emergency-btn">Call Emergency: 112</a>
+                </div>
+                
+                <div style="text-align: center; color: #6b7280; font-size: 14px; margin-top: 32px;">
+                    <p>⚠️ ManoMitra is not a replacement for professional mental health care. If you're experiencing a mental health crisis, please seek immediate professional help.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentSection = 'home';
+        let moodSlider, moodEmoji;
+        
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            moodSlider = document.getElementById('moodSlider');
+            moodEmoji = document.getElementById('moodEmoji');
+            
+            if (moodSlider && moodEmoji) {
+                moodSlider.addEventListener('input', updateMoodEmoji);
+                updateMoodEmoji(); // Set initial emoji
+            }
+            
+            // Initialize hover effects and animations
+            setTimeout(addHoverEffects, 1000);
+        });
+
+        // Navigation functions
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+            
+            // Update navigation
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Find and activate the corresponding nav link
+            const activeLink = document.querySelector(`[onclick="showSection('${sectionId}')"]`);
+            if (activeLink && activeLink.classList.contains('nav-link')) {
+                activeLink.classList.add('active');
+            }
+            
+            currentSection = sectionId;
+            initializeAnimations();
+        }
+
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('active');
+        }
+
+        // Mood tracking functions
+        function updateMoodEmoji() {
+            const moodEmojis = ['😢', '😕', '😐', '🙂', '😊'];
+            const value = parseInt(moodSlider.value);
+            moodEmoji.textContent = moodEmojis[value - 1];
+            
+            // Update slider color based on mood
+            const colors = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#10b981'];
+            const percentage = ((value - 1) / 4) * 100;
+            moodSlider.style.background = `linear-gradient(to right, ${colors[value - 1]} 0%, ${colors[value - 1]} ${percentage}%, #e5e7eb ${percentage}%, #e5e7eb 100%)`;
+        }
+
+        // Chat functions
+        function sendMessage() {
+            const messageInput = document.getElementById('messageInput');
+            const message = messageInput.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            addMessage(message, 'user');
+            messageInput.value = '';
+            
+            // Add typing indicator
+            setTimeout(() => {
+                addTypingIndicator();
+            }, 500);
+            
+            // Add bot response
+            setTimeout(() => {
+                removeTypingIndicator();
+                const responses = [
+                    "Thank you for sharing that with me. I can hear that you're going through something difficult. Would you like to talk more about what's on your mind?",
+                    "I appreciate you opening up. It takes courage to share your feelings. How can I best support you right now?",
+                    "That sounds challenging. Remember that it's okay to feel this way, and you're not alone. What strategies have helped you cope in the past?",
+                    "I'm here to listen without judgment. Your feelings are valid. Would you like to explore some coping techniques together?",
+                    "Thank you for trusting me with this. It's important to acknowledge what you're experiencing. What would be most helpful for you right now?",
+                    "I understand this is difficult for you. Remember that seeking support is a sign of strength, not weakness. How are you taking care of yourself today?",
+                    "Your wellbeing matters to me. It's brave of you to reach out. Would you like to try a quick breathing exercise together?",
+                    "I hear you, and I want you to know that your feelings are completely valid. What's one small thing that brings you comfort?"
+                ];
+                const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                addMessage(randomResponse, 'bot');
+            }, 2000);
+        }
+
+        function addMessage(message, sender) {
+            const chatMessages = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const messageContent = document.createElement('div');
+            messageContent.className = 'message-content';
+            messageContent.textContent = message;
+            
+            messageDiv.appendChild(messageContent);
+            chatMessages.appendChild(messageDiv);
+            
+            // Scroll to bottom smoothly
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function addTypingIndicator() {
+            const chatMessages = document.getElementById('chatMessages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message bot typing-indicator';
+            typingDiv.id = 'typingIndicator';
+            
+            const messageContent = document.createElement('div');
+            messageContent.className = 'message-content';
+            messageContent.innerHTML = '• • •';
+            messageContent.style.animation = 'pulse 1.5s infinite';
+            
+            typingDiv.appendChild(messageContent);
+            chatMessages.appendChild(typingDiv);
+            
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const typingIndicator = document.getElementById('typingIndicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        function handleEnter(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // Animation functions
+        function animateProgressBars() {
+            const progressBars = document.querySelectorAll('[style*="width:"]');
+            progressBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0%';
+                setTimeout(() => {
+                    bar.style.transition = 'width 1.5s ease-in-out';
+                    bar.style.width = width;
+                }, 200);
+            });
+        }
+
+        function addHoverEffects() {
+            const cards = document.querySelectorAll('.stat-card, .career-card, .resource-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px)';
+                    this.style.transition = 'transform 0.3s ease';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        }
+
+        function initializeAnimations() {
+            // Animate progress bars when goals section is shown
+            if (currentSection === 'goals') {
+                setTimeout(animateProgressBars, 300);
+            }
+        }
+
+        // Utility functions
+        function smoothScroll(target) {
+            const element = document.querySelector(target);
+            if (element) {
+                element.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        // Add floating action buttons for quick actions
+        function createFloatingButtons() {
+            const floatingContainer = document.createElement('div');
+            floatingContainer.style.cssText = `
+                position: fixed;
+                bottom: 30px;
+                right: 30px;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                z-index: 1000;
+            `;
+
+            // Emergency button
+            const emergencyBtn = document.createElement('button');
+            emergencyBtn.innerHTML = '🆘';
+            emergencyBtn.title = 'Emergency Help';
+            emergencyBtn.style.cssText = `
+                width: 56px;
+                height: 56px;
+                border-radius: 50%;
+                background: #ef4444;
+                color: white;
+                border: none;
+                font-size: 24px;
+                cursor: pointer;
+                box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+                transition: all 0.3s;
+            `;
+            emergencyBtn.addEventListener('click', () => {
+                alert('Emergency contacts:\n\n• India Crisis: 91529-87821\n• National Emergency: 112\n• Mental Health: 1800-599-019');
+            });
+
+            // Quick chat button
+            const chatBtn = document.createElement('button');
+            chatBtn.innerHTML = '💬';
+            chatBtn.title = 'Quick Chat';
+            chatBtn.style.cssText = `
+                width: 56px;
+                height: 56px;
+                border-radius: 50%;
+                background: #8b5cf6;
+                color: white;
+                border: none;
+                font-size: 24px;
+                cursor: pointer;
+                box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4);
+                transition: all 0.3s;
+            `;
+            chatBtn.addEventListener('click', () => {
+                showSection('chat');
+                document.getElementById('messageInput').focus();
+            });
+
+            floatingContainer.appendChild(emergencyBtn);
+            floatingContainer.appendChild(chatBtn);
+            document.body.appendChild(floatingContainer);
+
+            // Add hover effects to floating buttons
+            [emergencyBtn, chatBtn].forEach(btn => {
+                btn.addEventListener('mouseenter', () => {
+                    btn.style.transform = 'scale(1.1)';
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = 'scale(1)';
+                });
+            });
+        }
+
+        // Initialize floating buttons
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(createFloatingButtons, 2000);
+        });
+
+        // Add CSS for animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0%, 100% { opacity: 0.6; }
+                50% { opacity: 1; }
+            }
+            
+            .typing-indicator .message-content {
+                font-size: 18px;
+                letter-spacing: 4px;
+            }
+            
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            .content-section {
+                animation: fadeInUp 0.5s ease-out;
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.altKey) {
+                switch(e.code) {
+                    case 'Digit1':
+                        showSection('home');
+                        break;
+                    case 'Digit2':
+                        showSection('mood');
+                        break;
+                    case 'Digit3':
+                        showSection('chat');
+                        break;
+                    case 'Digit4':
+                        showSection('career');
+                        break;
+                    case 'Digit5':
+                        showSection('goals');
+                        break;
+                    case 'Digit6':
+                        showSection('resources');
+                        break;
+                }
+            }
+        });
+
+        // Save user preferences
+        function saveUserPreference(key, value) {
+            try {
+                const preferences = JSON.parse(localStorage.getItem('manoMitraPrefs')) || {};
+                preferences[key] = value;
+                localStorage.setItem('manoMitraPrefs', JSON.stringify(preferences));
+            } catch (e) {
+                console.log('Cannot save preferences');
+            }
+        }
+
+        function getUserPreference(key, defaultValue) {
+            try {
+                const preferences = JSON.parse(localStorage.getItem('manoMitraPrefs')) || {};
+                return preferences[key] || defaultValue;
+            } catch (e) {
+                return defaultValue;
+            }
+        }
+
+        // Auto-save mood entries
+        if (moodSlider) {
+            moodSlider.addEventListener('change', () => {
+                saveUserPreference('lastMood', moodSlider.value);
+                saveUserPreference('lastMoodDate', new Date().toISOString());
+            });
+        }
+
+        // Welcome message for returning users
+        setTimeout(() => {
+            const lastVisit = getUserPreference('lastVisit', null);
+            const now = new Date();
+            
+            if (lastVisit) {
+                const daysSince = Math.floor((now - new Date(lastVisit)) / (1000 * 60 * 60 * 24));
+                if (daysSince > 0) {
+                    console.log(`Welcome back! It's been ${daysSince} day(s) since your last visit.`);
+                }
+            }
+            
+            saveUserPreference('lastVisit', now.toISOString());
+        }, 1000);
+    </script>
+</body>
+</html>;">High demand, creative problem solving</p>
+                            </div>
+                        </div>
+                        <p style="color: #6b7280; margin-bottom: 16px;">Analyze data to drive business decisions and insights.</p>
+                        <div style="margin-bottom: 20px;">
+                            <strong>Key Skills:</strong><br>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Machine Learning</span>
+                            <span class="skill-tag">SQL</span>
+                            <span class="skill-tag">Statistics</span>
+                        </div>
+                        <button class="btn btn-secondary" style="width: 100%;">View Learning Path</button>
+                    </div>
+                    
+                    <div class="career-card">
+                        <div class="career-header">
+                            <div class="career-icon">🎨</div>
+                            <div>
+                                <h3>UX Designer</h3>
+                                <p style="color: #6b7280; font-size: 14px;">Creative, user-focused, growing field</p>
+                            </div>
+                        </div>
+                        <p style="color: #6b7280; margin-bottom: 16px;">Design intuitive and beautiful user experiences.</p>
+                        <div style="margin-bottom: 20px;">
+                            <strong>Key Skills:</strong><br>
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">User Research</span>
+                            <span class="skill-tag">Wireframing</span>
+                            <span class="skill-tag">Prototyping</span>
+                        </div>
+                        <button class="btn btn-secondary" style="width: 100%;">View Learning Path</button>
+                    </div>
+                    
+                    <div class="career-card">
+                        <div class="career-header">
+                            <div class="career-icon">🩺</div>
+                            <div>
+                                <h3>Mental Health Counselor</h3>
+                                <p style="color: #6b7280; font-size: 14px;">Meaningful, helping others, stable</p>
+                            </div>
+                        </div>
+                        <p style="color: #6b7280; margin-bottom: 16px;">Support individuals in their mental wellness journey.</p>
+                        <div style="margin-bottom: 20px;">
+                            <strong>Key Skills:</strong><br>
+                            <span class="skill-tag">Active Listening</span>
+                            <span class="skill-tag">Empathy</span>
+                            <span class="skill-tag">Psychology</span>
+                            <span class="skill-tag">Communication</span>
+                        </div>
+                        <button class="btn btn-secondary" style="width: 100%;">View Learning Path</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Goals Section -->
+            <div id="goals" class="content-section">
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <h2 style="font-size: 32px; margin-bottom: 16px;">Your Personal Goals</h2>
+                    <p style="color: #6b7280;">Track your progress and celebrate achievements</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 style="margin-bottom: 16px;">💪 Daily Wellness</h3>
+                        <div style="background: #e5e7eb; border-radius: 10px; height: 8px; margin-bottom: 12px;">
+                            <div style="background: #10b981; height: 100%; width: 75%; border-radius: 10px;"></div>
+                        </div>
+                        <p style="color: #6b7280; font-size: 14px;">75% Complete - 22/30 days this month</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3 style="margin-bottom: 16px;">📚 Skill Building</h3>
+                        <div style="background: #e5e7eb; border-radius: 10px; height: 8px; margin-bottom: 12px;">
+                            <div style="background: #8b5cf6; height: 100%; width: 60%; border-radius: 10px;"></div>
+                        </div>
+                        <p style="color: #6b7280; font-size: 14px;">60% Complete - Python basics course</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <h3 style="margin-bottom: 16px;">🤝 Social Connection</h3>
+                        <div style="background: #e5e7eb; border-radius: 10px; height: 8px; margin-bottom: 12px;">
+                            <div style="background: #f59e0b; height: 100%; width: 90%; border-radius: 10px;"></div>
+                        </div>
+                        <p style="color: #6b7280; font-size: 14px;">90% Complete - Weekly friend meetups</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resources Section -->
+            <div id="resources" class="content-section">
+                <div style="text-align: center; margin-bottom: 40px;">
+                    <h2 style="font-size: 32px; margin-bottom: 16px;">Wellness Resources</h2>
+                    <p style="color: #6b7280;">Tools and support to help you thrive</p>
+                </div>
+                
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="resource-icon">🧘‍♀️</div>
+                        <h3>Mindfulness Audio</h3>
+                        <p style="color: #6b7280; font-size: 14px; margin-bottom: 16px;">Guided meditation and breathing exercises</p>
+
+                     </section>
+
+  <footer>
+    <p>© 2025 MitraMind. All rights reserved.</p>
+    <nav>
+      <a href="#hero">Home</a>|
+      <a href="#features">Features</a>|
+      <a href="#chat">Chat</a>|
+      <a href="#mood">Mood</a>|
+      <a href="#resources">Resources</a>
+    </nav>
+    <p>Made with ❤️ to support youth mental wellness</p>
+  </footer>
+
+<script>
+// Smooth scroll animations
+const sections=document.querySelectorAll('.section');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('visible');}
+  });
+},{threshold:0.2});
+sections.forEach(sec=>observer.observe(sec));
+
+// Chat functionality
+function sendMessage(){
+  const input=document.getElementById('chatInput');
+  const text=input.value.trim();
+  if(!text) return;
+  const chatWindow=document.getElementById('chatWindow');
+  const me=document.createElement('div');
+  me.className='message me';
+  me.textContent=text;
+  chatWindow.appendChild(me);
+  input.value='';
+  chatWindow.scrollTop=chatWindow.scrollHeight;
+
+  setTimeout(()=>{
+    const bot=document.createElement('div');
+    bot.className='message bot';
+    bot.textContent="Thanks for sharing. I'm here with you.";
+    chatWindow.appendChild(bot);
+    chatWindow.scrollTop=chatWindow.scrollHeight;
+  },1000);
+};
+</script>
+
+</body>
+</html>
